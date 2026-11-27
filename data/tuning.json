@@ -1,0 +1,13 @@
+{
+	"_comment": "Burger Bots tuning (hypotheses, not proven balance). Sizes in logical px, times in seconds.",
+	"orders_per_shift": 5,
+	"max_stack": 8,
+	"undo_depth": 20,
+	"drag_min": 24,
+	"serve_swipe": 70,
+	"patience_base": 30,
+	"patience_per_item": 7,
+	"hint_after": 8,
+	"help_after_wrong": 2,
+	"next_order_delay": 1.8
+}

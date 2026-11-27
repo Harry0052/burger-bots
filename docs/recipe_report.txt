@@ -1,0 +1,41 @@
+Burger Bots content report: 15 recipes, 12 ingredients, 4 robots, 3 kitchens.
+
+  First Bite       diner   3 layers  OK
+  Tomato Town      diner   3 layers  OK
+  Double Cheese    diner   3 layers  OK
+  Garden Stack     diner   4 layers  OK
+  Diner Classic    diner   5 layers  OK
+  Moon Egg         rocket  3 layers  OK
+  Pickle Rocket    rocket  4 layers  OK
+  Mushroom Orbit   rocket  4 layers  OK
+  Breakfast Blast  rocket  4 layers  OK
+  Countdown Tower  rocket  6 layers  OK
+  Wobble Burger    toy     3 layers  OK
+  Gear Grinder     toy     4 layers  OK
+  Avocado Bot      toy     4 layers  OK
+  Silly Sandwich   toy     5 layers  OK
+  The Everything   toy     6 layers  OK
+
+  ingredient Patty        patty    OK
+  ingredient Cheese       cheese   OK
+  ingredient Lettuce      lettuce  OK
+  ingredient Tomato       tomato   OK
+  ingredient Onion        onion    OK
+  ingredient Pickles      pickles  OK
+  ingredient Egg          egg      OK
+  ingredient Mushroom     mushroom OK
+  ingredient Pancake      pancake  OK
+  ingredient Jelly        jelly    OK
+  ingredient Gear Cookie  gear     OK
+  ingredient Avocado      avocado  OK
+
+  kitchen Sunny Diner    needs  0 stars;  0 can be earned before it  OK
+  kitchen Rocket Galley  needs  6 stars; 10 can be earned before it  OK
+  kitchen Toy Factory    needs 14 stars; 20 can be earned before it  OK
+  robot Bolt   (polite) in the diner  OK
+  robot Dotty  (silly) in the diner  OK
+  robot Gizmo  (polite) in the rocket  OK
+  robot Chomp  (silly) in the toy  OK
+
+Longest reason a robot gives: 30 characters.
+RESULT: every recipe can be cooked from its tray and is unique, every ingredient is used and looks different, every kitchen can be reached, and every mistake has a short reason

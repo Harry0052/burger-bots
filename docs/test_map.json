@@ -1,0 +1,59 @@
+{
+	"title": "Burger Bots",
+	"sweeps": [
+		{"label": "Every recipe can be cooked, is unique, and every kitchen can be reached (content report)", "file": "docs/recipe_report.txt", "prefixes": ["RESULT:", "Longest reason"], "ok_pattern": "every recipe can be cooked"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Stack validator respects order and quantity.",
+			"how": "A burger is right only with exactly the order's ingredients, as many of each, in the same order. Wrong burgers are told apart in five ways: something extra, something missing, too many, too few, or the wrong order, each pointing at the layer to fix. Every recipe accepts itself and rejects itself reversed or one short. The content report checks every recipe against every one-layer mistake.",
+			"tests": ["test_burger.gd::test_t01_the_validator_respects_order_and_quantity", "test_burger.gd::test_t01_every_reason_is_said_plainly"],
+			"bot": ["served wrong", "the robot says what's wrong", "nine stars: one fixed burger, four perfect ones"]},
+		{"id": "T02", "text": "Duplicate ingredients handled.",
+			"how": "Two patties and two cheeses, interleaved, are counted one by one. One too many or too few is named with the number wanted (\"Just two Cheeses, please!\"), and the third copy is the one pointed at. The live check that lights up the robot counts duplicates too. The Double Cheese, Pickle Rocket, Breakfast Blast, Countdown Tower and Gear Grinder recipes all repeat an ingredient.",
+			"tests": ["test_burger.gd::test_t02_duplicate_ingredients_are_counted"],
+			"bot": ["nine stars: one fixed burger, four perfect ones"]},
+		{"id": "T03", "text": "Accidental drag returns to tray.",
+			"how": "A dragged ingredient lands only when let go above the tray, after moving at least 24 px. A wobble on the card, a drop on the tray, a drag off the screen, a drag onto the status bar, or the app going to the background mid-drag all send it back, and change nothing. Checked at six screen sizes, and on screen with real touches.",
+			"tests": ["test_burger.gd::test_t03_an_accidental_drag_goes_back_to_the_tray"],
+			"bot": ["a wobble on a card adds nothing", "dropped back on the tray: nothing added", "dragged off the screen: nothing added", "dropped on the robot: it still lands on the burger"]},
+		{"id": "T04", "text": "Undo restores list.",
+			"how": "Each Undo puts the burger back exactly as it was before the last change, step by step to an empty bun. A wrong serve doesn't change the burger, so Undo after it takes off the last ingredient. Fix it is undoable too.",
+			"tests": ["test_burger.gd::test_t04_undo_restores_the_list"],
+			"bot": ["Undo restores the burger exactly as it was"]},
+		{"id": "T05", "text": "Wrong orders recover.",
+			"how": "A wrong burger stays on the plate with its reason. The order stays open, with no limit on tries and no lock-out. After two tries, Fix it takes the burger back to the part that's right. Every order of every kitchen, in both modes, is finished after random mistakes. A fixed burger earns one star.",
+			"tests": ["test_burger.gd::test_t05_wrong_orders_recover", "test_burger.gd::test_t05_every_order_of_every_kitchen_can_be_finished_after_mistakes", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the order stays open", "a swipe up serves the burger (T05: fixed)", "a fixed burger: one star"]},
+		{"id": "T06", "text": "Touch targets >=48dp equivalent.",
+			"how": "The counter is laid out by one function, checked at six screen sizes, three sets of notch insets, and trays of 5, 9 and 12 ingredients. Every button and tray card is at least 48 x 48, none overlap, all sit inside the safe area, and the burger always has room. On every screen of the play-through, every visible button and card is measured.",
+			"tests": ["test_burger.gd::test_t06_touch_targets_are_at_least_48_dp_and_never_overlap"],
+			"bot": ["home: every button and card is at least 48 px", "counter: every button and card is at least 48 px", "kitchens: every button and card is at least 48 px", "ResultsModal: every button and card is at least 48 px"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["a new player is offered PLAY"]},
+		{"case": "First tutorial", "how": "The first PLAY goes straight to the counter. A hint shows the next ingredient's drag, then the swipe to serve. It ends with the first burger served.", "bot": ["the first shift is guided", "the robot says hello", "a patty dragged onto the bun lands on it", "the guide is done after the first burger"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification is sent mid-burger. A held ingredient goes back to the tray and the burger is saved. A real call needs a device.", "bot": ["the burger is on disk"]},
+		{"case": "App background then resume", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"], "bot": ["the burger is on disk", "the shift waits on the home screen"]},
+		{"case": "Rapid double tapping", "how": "Serving twice in a frame is ignored, and an order rewards once. Random taps, drags and serves are part of the soak and the random-stress test.", "tests": ["test_burger.gd::test_a_served_order_rewards_once", "test_burger.gd::test_random_stress_never_breaks_a_shift"], "soak": true},
+		{"case": "Swipe off-screen", "how": "An ingredient dragged off the screen goes back to the tray. The soak drags touches past the edges of the screen.", "tests": ["test_burger.gd::test_t03_an_accidental_drag_goes_back_to_the_tray"], "bot": ["dragged off the screen: nothing added"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings. Layouts are checked from a 360 x 640 phone to a 1024 x 1366 tablet; on wide screens the counter keeps a comfortable width, centred.", "sizes": 4, "tests": ["test_burger.gd::test_t06_touch_targets_are_at_least_48_dp_and_never_overlap"]},
+		{"case": "30 fps vs 60 fps", "how": "Ingredients land by where the finger is let go, never by time. The challenge battery runs on elapsed seconds, so it drains at the same rate at any frame rate, and freezes when paused.", "tests": ["test_burger.gd::test_challenge_patience_runs_down_and_still_waits"], "bot": ["everything is frozen"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion", "test_burger.gd::test_every_sound_can_be_switched_off"], "bot": ["'All sound off' silences everything"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network", "test_burger.gd::test_nothing_in_the_game_leads_outside_it"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_burger.gd::test_a_damaged_save_is_repaired", "test_burger.gd::test_a_finished_shift_keeps_every_star_through_a_save"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "A served order can't be served again, added to or undone; a recipe's stars count its best once; a kitchen opens once.", "tests": ["test_burger.gd::test_a_served_order_rewards_once", "test_burger.gd::test_stars_count_once_and_kitchens_open_once"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: 3,000 random drops, undos, serves, fixes and battery ticks, six times across the kitchens and both modes. The checks: the burger never passes 8 layers, the order index stays in the shift, the state stays valid, and stars never exceed each recipe's best.", "tests": ["test_burger.gd::test_random_stress_never_breaks_a_shift"]},
+		{"case": "Progression", "how": "6 stars open the Rocket Galley and 14 the Toy Factory, each with new food and a robot. Shifts serve five different recipes, each from a different robot than the one before.", "tests": ["test_burger.gd::test_stars_count_once_and_kitchens_open_once", "test_burger.gd::test_shifts_are_planned_fairly"], "bot": ["the Rocket Galley opened", "a challenge shift in the Rocket Galley", "nine ingredients on the tray"]},
+		{"case": "Challenge mode", "how": "The robot's battery runs down; when it's empty the robot still waits, and the burger earns one star. Junior mode never runs down.", "tests": ["test_burger.gd::test_challenge_patience_runs_down_and_still_waits"], "bot": ["the robot's battery runs down", "quick and right: two stars"]}
+	],
+	"not_tested": [
+		"Play by real children on a physical phone or tablet.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

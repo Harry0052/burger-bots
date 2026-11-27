@@ -1,0 +1,59 @@
+{
+	"_comment": "Burger Bots content. Recipes list their fillings bottom to top; the bottom bun is always on the plate, and the top bun goes on when the burger is served. 'kitchen' is where an ingredient, robot or recipe first appears. Stars: each recipe's best (2 = perfect, 1 = served after a fix) counts once towards unlocking kitchens.",
+	"ingredients": [
+		{"id": "patty", "name": "Patty", "plural": "Patties", "color": "7A4A2E", "shape": "patty", "h": 16, "kitchen": "diner"},
+		{"id": "cheese", "name": "Cheese", "plural": "Cheeses", "color": "F6C443", "shape": "cheese", "h": 7, "kitchen": "diner"},
+		{"id": "lettuce", "name": "Lettuce", "plural": "Lettuces", "color": "71B477", "shape": "lettuce", "h": 10, "kitchen": "diner"},
+		{"id": "tomato", "name": "Tomato", "plural": "Tomatoes", "color": "DB7150", "shape": "tomato", "h": 10, "kitchen": "diner"},
+		{"id": "onion", "name": "Onion", "plural": "Onions", "color": "B98BCF", "shape": "onion", "h": 7, "kitchen": "diner"},
+		{"id": "pickles", "name": "Pickles", "plural": "Pickles", "color": "5E8F3A", "shape": "pickles", "h": 8, "kitchen": "rocket"},
+		{"id": "egg", "name": "Egg", "plural": "Eggs", "color": "FFFFFF", "shape": "egg", "h": 10, "kitchen": "rocket"},
+		{"id": "mushroom", "name": "Mushroom", "plural": "Mushrooms", "color": "A87C5A", "shape": "mushroom", "h": 12, "kitchen": "rocket"},
+		{"id": "pancake", "name": "Pancake", "plural": "Pancakes", "color": "E2A55A", "shape": "pancake", "h": 12, "kitchen": "rocket"},
+		{"id": "jelly", "name": "Jelly", "plural": "Jellies", "color": "F07AA8", "shape": "jelly", "h": 14, "kitchen": "toy"},
+		{"id": "gear", "name": "Gear Cookie", "plural": "Gear Cookies", "color": "8E9AAF", "shape": "gear", "h": 12, "kitchen": "toy"},
+		{"id": "avocado", "name": "Avocado", "plural": "Avocados", "color": "9BC25B", "shape": "avocado", "h": 9, "kitchen": "toy"}
+	],
+	"kitchens": [
+		{"id": "diner", "name": "Sunny Diner", "stars": 0, "wall": "FBE3B8", "floor": "E9B27A", "trim": "DB7150"},
+		{"id": "rocket", "name": "Rocket Galley", "stars": 6, "wall": "2F3E5A", "floor": "4E617B", "trim": "F3C267"},
+		{"id": "toy", "name": "Toy Factory", "stars": 14, "wall": "D9ECEB", "floor": "A7D3CF", "trim": "F07AA8"}
+	],
+	"robots": [
+		{"id": "bolt", "name": "Bolt", "kind": "polite", "color": "4E617B", "head": "box", "kitchen": "diner"},
+		{"id": "dotty", "name": "Dotty", "kind": "silly", "color": "E0708F", "head": "round", "kitchen": "diner"},
+		{"id": "gizmo", "name": "Gizmo", "kind": "polite", "color": "2F9C95", "head": "tall", "kitchen": "rocket"},
+		{"id": "chomp", "name": "Chomp", "kind": "silly", "color": "E9913B", "head": "wide", "kitchen": "toy"}
+	],
+	"lines": {
+		"polite": {
+			"greet": ["Hello! One burger, please.", "Good day! This one, please.", "May I have this burger?"],
+			"perfect": ["Beep boop! Perfect!", "Splendid stacking!", "Exactly right. Thank you!"],
+			"fixed": ["Thank you! Delicious.", "Lovely, thank you!", "Just right now. Thank you!"],
+			"oops": "Oh dear!"
+		},
+		"silly": {
+			"greet": ["Burger time! Bzzt!", "Ooh, make me this one!", "My tummy-tron says THIS one!"],
+			"perfect": ["Yum-a-tron! PERFECT!", "Wheee! Hearts everywhere!", "Bzzzt! Best burger ever!"],
+			"fixed": ["Yum! Crunch-crunch!", "Ooh, that's better! Nom!", "Bzzt! Tasty!"],
+			"oops": "Wobble-wobble!"
+		}
+	},
+	"recipes": [
+		{"id": "first_bite", "name": "First Bite", "kitchen": "diner", "stack": ["patty", "cheese", "lettuce"]},
+		{"id": "tomato_town", "name": "Tomato Town", "kitchen": "diner", "stack": ["patty", "tomato", "lettuce"]},
+		{"id": "double_cheese", "name": "Double Cheese", "kitchen": "diner", "stack": ["patty", "cheese", "cheese"]},
+		{"id": "garden_stack", "name": "Garden Stack", "kitchen": "diner", "stack": ["lettuce", "tomato", "onion", "patty"]},
+		{"id": "diner_classic", "name": "Diner Classic", "kitchen": "diner", "stack": ["patty", "cheese", "tomato", "onion", "lettuce"]},
+		{"id": "moon_egg", "name": "Moon Egg", "kitchen": "rocket", "stack": ["patty", "egg", "cheese"]},
+		{"id": "pickle_rocket", "name": "Pickle Rocket", "kitchen": "rocket", "stack": ["patty", "pickles", "pickles", "onion"]},
+		{"id": "mushroom_orbit", "name": "Mushroom Orbit", "kitchen": "rocket", "stack": ["patty", "mushroom", "cheese", "lettuce"]},
+		{"id": "breakfast_blast", "name": "Breakfast Blast", "kitchen": "rocket", "stack": ["pancake", "egg", "cheese", "pancake"]},
+		{"id": "countdown_tower", "name": "Countdown Tower", "kitchen": "rocket", "stack": ["patty", "cheese", "patty", "cheese", "pickles", "tomato"]},
+		{"id": "wobble_burger", "name": "Wobble Burger", "kitchen": "toy", "stack": ["patty", "jelly", "lettuce"]},
+		{"id": "gear_grinder", "name": "Gear Grinder", "kitchen": "toy", "stack": ["gear", "patty", "gear", "cheese"]},
+		{"id": "avocado_bot", "name": "Avocado Bot", "kitchen": "toy", "stack": ["patty", "avocado", "tomato", "egg"]},
+		{"id": "silly_sandwich", "name": "Silly Sandwich", "kitchen": "toy", "stack": ["pancake", "jelly", "gear", "avocado", "mushroom"]},
+		{"id": "the_everything", "name": "The Everything", "kitchen": "toy", "stack": ["patty", "cheese", "lettuce", "tomato", "jelly", "gear"]}
+	]
+}
