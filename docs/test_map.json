@@ -1,7 +1,7 @@
 {
 	"title": "Burger Bots",
 	"sweeps": [
-		{"label": "Every recipe can be cooked, is unique, and every kitchen can be reached (content report)", "file": "docs/recipe_report.txt", "prefixes": ["RESULT:", "Longest reason"], "ok_pattern": "every recipe can be cooked"}
+		{"label": "Every recipe can be cooked, is unique, and every kitchen can be reached (content report)", "file": "docs/recipe_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every recipe can be cooked"}
 	],
 	"blueprint": [
 		{"id": "T01", "text": "Stack validator respects order and quantity.",
